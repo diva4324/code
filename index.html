@@ -1,0 +1,170 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif; 
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.7); 
+    padding: 200px;
+    border-radius: 0px;
+    width: 2000px; 
+   height: 100vh;
+   top: 0;
+   left: 0;
+   bottom: 0;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #0f1210;
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+input[type="text"] {
+    width: 85%;
+    padding: 15px;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 24px;
+    font-size: 18px;
+    text-align: center;
+}
+
+button {
+    padding: 15px 25px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 14px;
+    border: none;
+    border-radius: 26px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+#result {
+    margin-top: 20px;
+}
+
+h3 {
+    color: #2a0b46;
+}
+
+p {
+    color: #da0d0d;
+    font-size: 16px;
+}
+s
+</style>
+<body>
+    <div class="content">
+        <h1>Fake News Detection</h1>
+        <form id="newsForm">
+            <div class="search-bar">
+                <input type="text" id="newsContent" placeholder="Enter the news content here..." />
+                <button type="submit">Check</button>
+            </div>
+        </form>
+
+        <div id="result">
+            
+            <h3>Result:</h3>
+            <p id="prediction"></p>
+
+            <h3> Title:</h3>
+            <p id="title"></p>
+
+            <h3>Summary:</h3>
+            <p id="summary"></p>
+
+            <h3>Fake News Words:</h3>
+            <p id="fakeWords"></p>
+
+            <p id="errorMessage" style="color: red; display: none;"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("newsForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const content = document.getElementById("newsContent").value;
+            const errorMessage = document.getElementById("errorMessage");
+
+            // Reset result and error message
+            document.getElementById("prediction").innerText = "";
+            document.getElementById("title").innerText = "";
+            document.getElementById("summary").innerText = "";
+            document.getElementById("fakeWords").innerText = "";
+            errorMessage.style.display = "none";
+
+            try {
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ content })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById("prediction").innerText = data.result;
+                    document.getElementById("title").innerText = data.title;
+                    document.getElementById("summary").innerText = data.summary;
+
+                    // Display fake-news words if available
+                    if (data.fake_words.length > 0) {
+                        document.getElementById("fakeWords").innerText = data.fake_words.join(", ");
+                    } else {
+                        document.getElementById("fakeWords").innerText = "No suspicious words detected.";
+                    }
+                } else {
+                    errorMessage.innerText = `Error: ${data.error || "An unexpected error occurred."}`;
+                    errorMessage.style.display = "block";
+                }
+                
+                
+            } catch (error) {
+                errorMessage.innerText = `Error: ${error.message || "Unable to process the request."}`;
+                errorMessage.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

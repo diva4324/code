@@ -1,0 +1,57 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="#about">About</a>
+        <a href="{{ url_for('contact') }}">Contact Us</a>
+    </div>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h1>Contact Us</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <img src="{{ url_for('static', filename='images/homepage.png') }}" alt="Address Icon">
+                    <div>
+                        <h3>Address</h3>
+                        <p>4671 Sugar Camp Road, Owatonna, Minnesota, 55060</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <img src="{{ url_for('static', filename='images/phone.jpg') }}" alt="Phone Icon">
+                    <div>
+                        <h3>Phone</h3>
+                        <p>561-456-2321</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <img src="{{ url_for('static', filename='images/email.jpg') }}" alt="Email Icon">
+                    <div>
+                        <h3>Email</h3>
+                        <p>example@email.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>Send Message</h2>
+            <form action="#" method="POST">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <textarea name="message" placeholder="Type your Message..." required></textarea>
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
